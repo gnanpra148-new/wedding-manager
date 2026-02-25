@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown Timer</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(red);
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .time-box h2 {
+      font-size: 2rem;
+      margin: 0;
+    }
+
+    .time-box p {
+      margin: 5px 0 0;
+      font-size: 1.1rem;
+    }
+
+    .party {
+      margin-top: 40px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      background: rgba(255,255,255,0.2);
+      padding: 15px;
+      border-radius: 12px;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 લગ્ન માટે Countdown 🎉</h1>
+  <div class="countdown">
+    <div class="time-box">
+      <h2 id="months">0</h2>
+      <p>મહિના</p>
+    </div>
+    <div class="time-box">
+      <h2 id="days">0</h2>
+      <p>દિવસ</p>
+    </div>
+    <div class="time-box">
+      <h2 id="hours">0</h2>
+      <p>કલાક</p>
+    </div>
+    <div class="time-box">
+      <h2 id="minutes">0</h2>
+      <p>મિનિટ</p>
+    </div>
+    <div class="time-box">
+      <h2 id="seconds">0</h2>
+      <p>સેકન્ડ</p>
+    </div>
+  </div>
+
+  <div class="party">🥳 Hemal Weds Nidhi 🥳</div>
+
+  <script>
+    const targetDate = new Date("Mar 7, 2026 00:09:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        document.querySelector(".countdown").innerHTML = "<h2>સમય પૂરો થયો 🎊</h2>";
+        document.querySelector(".party").innerText = "💃 હવે પાર્ટી નો સમય! 🕺";
+        return;
+      }
+
+      const totalDays = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const months = Math.floor(totalDays / 30);
+      const days = totalDays % 30;
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("months").innerText = months;
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>

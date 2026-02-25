@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Event Timeline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #fff8e7;
+}
+
+.header {
+    background: linear-gradient(135deg, #d4a85b, #f7d9a5);
+    text-align: center;
+    padding: 30px 10px;
+    color: white;
+    border-bottom: 5px solid #a77939;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 2.2rem;
+}
+
+.timeline {
+    width: 85%;
+    margin: 40px auto;
+    position: relative;
+}
+
+.timeline-item {
+    background: white;
+    border-left: 5px solid #d4a85b;
+    margin: 20px 0;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.timeline-item .time {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #b88a44;
+}
+
+.timeline-item .content h2 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+    color: #5a420e;
+}
+
+.timeline-item .content p {
+    margin: 0;
+    color: #3a3a3a;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #d4a85b;
+    color: white;
+    margin-top: 50px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+  </style>
+<header class="header">
+    <h1>Wedding Event Timeline</h1>
+    <p>Complete schedule of marriage functions</p>
+</header>
+
+<section class="timeline">
+
+    <div class="timeline-item">
+        <div class="time">8:00 AM</div>
+        <div class="content">
+            <h2>Ganesh Sthapana</h2>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="time">12:30 PM</div>
+        <div class="content">
+            <h2>Mandap Murat</h2>
+            <p>Delicious lunch served to all guests.</p>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="time">5:30 PM</div>
+        <div class="content">
+            <h2></h2>
+        </div>
+    </div>
+
+    <div class="timeline-item">
+        <div class="time">8:00 PM</div>
+        <div class="content">
+            <h2>Wedding Ceremony</h2>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>RSVP ~ GNP</p>
+</footer>
+
+</body>
+</html>

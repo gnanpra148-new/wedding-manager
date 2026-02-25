@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marriage Events Selector</title>
+<link rel="stylesheet" href="events.css">
+</head>
+<body>
+    <style>
+    /* Theme Palette */
+:root {
+    --gold: #d4af37;
+    --maroon: #7a1f1f;
+    --ivory: #fff8e7;
+    --dark: #2a1b12;
+}
+
+body {
+    margin: 0;
+    background: linear-gradient(180deg, var(--maroon), var(--gold));
+    font-family: "Poppins", sans-serif;
+    color: var(--ivory);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+.header {
+    background: var(--dark);
+    color: var(--gold);
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    letter-spacing: 1px;
+}
+
+/* Container */
+.container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 40px;
+}
+
+/* Dropdown */
+.select-box select {
+    width: 280px;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid var(--gold);
+    background-color: var(--ivory);
+    font-size: 16px;
+    color: var(--dark);
+    font-weight: 500;
+    outline: none;
+}
+
+/* Details Box */
+.details-box {
+    margin-top: 30px;
+    width: 90%;
+    max-width: 500px;
+    background: rgba(255, 248, 231, 0.15);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+    text-align: center;
+}
+
+.details-box h2 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.details-box p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.placeholder {
+    opacity: 0.8;
+}
+
+/* Footer */
+.footer {
+    background: var(--dark);
+    color: var(--gold);
+    text-align: center;
+    padding: 12px;
+    font-size: 14px;
+}
+    </style>
+<header class="header">
+    <h1>Marriage Events</h1>
+</header>
+
+<div class="container">
+    <div class="select-box">
+        <select id="eventSelect" onchange="showEventDetails()">
+            <option value="">-- Select Function or Event --</option>
+            <option value="mehndi">Mehndi</option>
+            <option value="haldi">Haldi Function</option>
+            <option value="garba">Garba Night</option>
+        </select>
+    </div>
+
+    <div id="detailsBox" class="details-box">
+        <p class="placeholder">Select any event to view its details 💫</p>
+    </div>
+</div>
+
+<footer class="footer">
+    © 2025 GNP
+</footer>
+
+<script>
+    function showEventDetails() {
+    const selected = document.getElementById("eventSelect").value;
+    const box = document.getElementById("detailsBox");
+
+    const events = {
+        mehndi: {
+            title: "💚 Mehndi",
+            desc: "The women of the house will apply mehndi in their own way in the days leading up to the wedding... which does not have any major function..."
+        },
+        haldi: {
+            title: "💛 Haldi Function",
+            desc: "Haldi is a big and main program of the wedding... in which the family and couples dance and join the groom and perform haldi... whose songs and list have been made... which will be planned with precision."
+        },
+        garba: {
+            title: "💃 Garba Night",
+            desc: "Raas Garba is also a big program, where dance and Garba will be performed... where Garba will be played on a large scale... it will also be planned well."
+        },
+    };
+
+    if (selected && events[selected]) {
+        box.innerHTML = `
+            <div class="card">
+                <h2>${events[selected].title}</h2>
+                <p>${events[selected].desc}</p>
+            </div>
+        `;
+    } else {
+        box.innerHTML = `<p class="placeholder">Select any event to view its details 💫</p>`;
+    }
+}
+    </script>
+</body>
+</html>

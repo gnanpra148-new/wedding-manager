@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin RSVP Management</title>
+    <link rel="stylesheet" href="assets/css/admin-rsvp.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <style>
+  :root {
+    --pink-bg: #F5E1E1;
+    --pink-light: #E7D3D3;
+    --gold: #D4AF37;
+    --text-dark: #2D2A2F;
+    --white: #ffffff;
+}
+
+/* RESET */
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(140deg, #F5E1E1, #E7D3D3, #F9ECEC);
+    background-size: 300% 300%;
+    animation: bgMove 20s infinite ease-in-out;
+}
+
+@keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* HEADER */
+header {
+    width: 100%;
+    padding: 18px 24px;
+    background: rgba(255,255,255,0.4);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 26px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.menu-btn { font-size: 28px; cursor: pointer; }
+
+/* SIDEBAR */
+.sidebar {
+    width: 260px;
+    height: 100%;
+    position: fixed;
+    left: -260px;
+    top: 0;
+    padding: 20px;
+    background: var(--white);
+    border-right: 3px solid var(--gold);
+    transition: 0.4s;
+    z-index: 2000;
+}
+
+.sidebar.active { left: 0; }
+
+.close-btn { text-align: right; font-size: 22px; cursor: pointer; }
+
+.side-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-top: 20px; margin-bottom: 15px;
+    color: var(--gold);
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li { margin: 15px 0; }
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 18px;
+}
+
+.sidebar ul li a:hover, .active { color: var(--gold); }
+
+/* MAIN CONTAINER */
+.container {
+    padding: 120px 25px;
+}
+
+/* PAGE TITLE */
+.page-title {
+    font-size: 34px;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 25px;
+}
+
+/* OPTION BAR */
+.option-bar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.op-btn {
+    padding: 12px 20px;
+    border-radius: 30px;
+    border: 2px solid var(--gold);
+    background: var(--white);
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.op-btn:hover,
+.op-btn.active {
+    background: var(--gold);
+    color: var(--white);
+}
+
+/* RSVP LIST */
+.rsvp-list {
+    display: grid;
+    gap: 15px;
+}
+
+.rsvp-card {
+    background: var(--white);
+    padding: 18px 20px;
+    border-radius: 12px;
+    border-left: 5px solid var(--gold);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.name { font-size: 20px; font-weight: 600; }
+.status { margin-top: 5px; font-weight: 500; }
+
+.status.confirmed { color: green; }
+.status.pending { color: orange; }
+.status.declined { color: red; }
+  </style>
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="close-btn" onclick="toggleMenu()">✖</div>
+
+        <h2 class="side-title">💍 Admin Panel</h2>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li><a href="#" class="active">RSVP Management</a></li>
+            <li><a href="#">Guest List</a></li>
+            <li><a href="#">Event Schedule</a></li>
+            <li><a href="#">Vendors</a></li>
+            <li><a href="#">Budget</a></li>
+            <li><a href="#">Gallery</a></li>
+        </ul>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">Admin (RSVP)</div>
+    </header>
+
+    <!-- Main Content -->
+    <section class="container">
+
+        <h1 class="page-title">RSVP Management</h1>
+
+        <!-- Option Filter Bar -->
+        <div class="option-bar">
+            <button class="op-btn active" onclick="filterRSVP('all')">All</button>
+            <button class="op-btn" onclick="filterRSVP('confirmed')">Confirmed</button>
+            <button class="op-btn" onclick="filterRSVP('pending')">Pending</button>
+            <button class="op-btn" onclick="filterRSVP('declined')">Declined</button>
+        </div>
+
+        <!-- RSVP List -->
+        <div id="rsvpList" class="rsvp-list"></div>
+
+    </section>
+
+    <script>
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
+
+// Sample RSVP Data
+let rsvpData = [
+    { name: "Bhavin Patel (Decoration)", status: "confirmed" },
+    { name: "Bhavin Patel (Water)", status: "confirmed" },
+    { name: "Arjun Purohit (Caterers)", status: "confirmed" },
+    { name: "Narendra Prajapati (Camera)", status: "confirmed" },
+    { name: "Garba Party", status: "confirmed" },
+    { name: "DJ/Music Setup Order", status: "confirmed" },
+    { name: "Pan Mukhvas", status: "declined" },
+    { name: "Bus/Luxury Booking", status: "confirmed" },
+    { name: "Kankotri/cards", status: "confirmed" },
+    { name: "Generator Booking", status: "declined" },
+    { name: "Fireworks Shopping", status: "pending" },
+];
+
+function displayRSVP(data) {
+    let list = document.getElementById("rsvpList");
+    list.innerHTML = "";
+
+    data.forEach(guest => {
+        let card = `
+            <div class="rsvp-card">
+                <div class="name">${guest.name}</div>
+                <div class="status ${guest.status}">${guest.status.toUpperCase()}</div>
+            </div>
+        `;
+        list.innerHTML += card;
+    });
+}
+
+function filterRSVP(type) {
+    document.querySelectorAll(".op-btn").forEach(btn => btn.classList.remove("active"));
+    event.target.classList.add("active");
+
+    if (type === "all") {
+        displayRSVP(rsvpData);
+    } else {
+        let filtered = rsvpData.filter(g => g.status === type);
+        displayRSVP(filtered);
+    }
+}
+
+// Initial load
+displayRSVP(rsvpData);
+        </script>
+</body>
+</html>

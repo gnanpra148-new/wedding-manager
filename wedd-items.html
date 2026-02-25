@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Checklist Advanced</title>
+
+<style>
+:root {
+    --gold:#d4af37;
+    --maroon:#7a1f1f;
+    --dark:#2a1b12;
+    --green:#2ecc71;
+    --red:#e74c3c;
+    --white:#fff8e7;
+}
+
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,var(--maroon),var(--gold));
+    color:var(--white);
+    min-height:100vh;
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:20px;
+    background:var(--dark);
+    font-size:22px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* FILTER BUTTONS */
+.filters{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:15px 0;
+}
+
+.filter-btn{
+    padding:8px 18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    transition:.3s;
+}
+
+.filter-btn.active{
+    background:var(--gold);
+    color:black;
+    font-weight:600;
+}
+
+/* PROGRESS BAR */
+.progress-container{
+    width:90%;
+    margin:10px auto;
+    background:rgba(255,255,255,0.2);
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-bar{
+    height:15px;
+    width:0%;
+    background:var(--green);
+    transition:0.5s ease;
+}
+
+/* GRID */
+.container{
+    padding:20px;
+}
+
+.items-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.item-card{
+    background:rgba(255,255,255,0.15);
+    border:2px solid var(--gold);
+    border-radius:15px;
+    padding:20px;
+    text-align:center;
+    backdrop-filter:blur(8px);
+    transition:.4s;
+    position:relative;
+}
+
+.item-card.completed{
+    box-shadow:0 0 20px var(--green);
+    border-color:var(--green);
+}
+
+.item-card h3{
+    margin-bottom:15px;
+}
+
+/* BUTTON */
+.status-btn{
+    padding:10px 18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.status-btn.complete{
+    background:var(--green);
+    color:white;
+}
+
+.status-btn.incomplete{
+    background:var(--red);
+    color:white;
+}
+
+.status-btn:hover{
+    transform:scale(1.1);
+}
+
+/* DELETE BUTTON */
+.delete-btn{
+    position:absolute;
+    top:10px;
+    right:10px;
+    background:transparent;
+    border:none;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:12px;
+    background:var(--dark);
+    margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Wedding Preparation Advanced Checklist</div>
+
+<div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all')">All</button>
+    <button class="filter-btn" onclick="setFilter('pending')">Pending</button>
+    <button class="filter-btn" onclick="setFilter('completed')">Completed</button>
+</div>
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<div class="container">
+    <div id="itemsList" class="items-list"></div>
+</div>
+
+<div class="footer">© 2026 GP Wedding Manager ✨</div>
+
+<script>
+
+const defaultItems = [
+    { name:"Wedding Cards Printing",status:false },
+    { name:"Stage Decoration",status:false },
+    { name:"Lighting & Sound",status:false },
+    { name:"Catering Setup",status:false },
+    { name:"Bride Makeup",status:false },
+    { name:"Groom Dress",status:false },
+    { name:"Flower Garland",status:false },
+    { name:"DJ Booking",status:false },
+    { name:"Transportation / Cars",status:false },
+    { name:"Photography & Videography",status:false },
+    { name:"Mehndi Artists",status:false },
+    { name:"Wedding Mandap",status:false }
+];
+
+let weddingItems = JSON.parse(localStorage.getItem("weddingItems")) || defaultItems;
+let currentFilter = "all";
+
+function saveData(){
+    localStorage.setItem("weddingItems",JSON.stringify(weddingItems));
+}
+
+function updateProgress(){
+    let completed = weddingItems.filter(i=>i.status).length;
+    let percent = (completed / weddingItems.length)*100;
+    document.getElementById("progressBar").style.width = percent+"%";
+}
+
+function loadItems(){
+    const list = document.getElementById("itemsList");
+    list.innerHTML="";
+
+    let filtered = weddingItems.filter(item=>{
+        if(currentFilter==="pending") return !item.status;
+        if(currentFilter==="completed") return item.status;
+        return true;
+    });
+
+    filtered.forEach((item,index)=>{
+        list.innerHTML += `
+        <div class="item-card ${item.status?'completed':''}">
+            <button class="delete-btn" onclick="deleteItem(${index})">✖</button>
+            <h3>${item.name}</h3>
+            <button class="status-btn ${item.status?'complete':'incomplete'}"
+            onclick="toggleStatus(${index})">
+            ${item.status?'✔ Completed':'❌ Pending'}
+            </button>
+        </div>`;
+    });
+
+    updateProgress();
+}
+
+function toggleStatus(index){
+    weddingItems[index].status=!weddingItems[index].status;
+    saveData();
+    loadItems();
+}
+
+function deleteItem(index){
+    if(confirm("Delete this item?")){
+        weddingItems.splice(index,1);
+        saveData();
+        loadItems();
+    }
+}
+
+function setFilter(type){
+    currentFilter=type;
+    document.querySelectorAll(".filter-btn").forEach(btn=>btn.classList.remove("active"));
+    event.target.classList.add("active");
+    loadItems();
+}
+
+loadItems();
+
+</script>
+</body>
+</html>

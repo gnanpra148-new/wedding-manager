@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Reports</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background:linear-gradient(135deg,#fff8e8,#f7e6c4);
+}
+
+/* HEADER */
+header{
+    background:#b8860b;
+    padding:20px;
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+/* REPORT CARD */
+.report-card{
+    background:white;
+    padding:20px;
+    margin-bottom:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.report-card h3{
+    margin-top:0;
+    color:#8a6c29;
+    border-bottom:2px solid #f2d9a0;
+    padding-bottom:8px;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+th, td{
+    padding:12px;
+    text-align:center;
+}
+
+th{
+    background:#d4af37;
+    color:white;
+}
+
+tr:nth-child(even){
+    background:#fff9ec;
+}
+
+/* STATUS BADGE */
+.badge{
+    padding:5px 12px;
+    border-radius:15px;
+    color:white;
+    font-size:13px;
+}
+
+.confirmed{ background:#4caf50; }
+.pending{ background:#ff9800; }
+.cancelled{ background:#f44336; }
+
+/* BUTTONS */
+.btn-section{
+    text-align:center;
+    margin:30px 0;
+}
+
+button{
+    padding:10px 18px;
+    margin:5px;
+    border:none;
+    border-radius:6px;
+    background:#b8860b;
+    color:white;
+    cursor:pointer;
+    font-size:14px;
+}
+
+button:hover{
+    background:#8a6c29;
+}
+
+/* PRINT STYLE */
+@media print{
+    button{ display:none; }
+    body{ background:white; }
+    header{ color:black; background:white; border:none; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+💛 Wedding Management Reports
+</header>
+
+<div class="container">
+
+<!-- SUMMARY REPORT -->
+<div class="report-card">
+<h3>Guest Summary Report</h3>
+
+<table>
+<tr>
+    <th>Total Invitations</th>
+    <th>Confirmed</th>
+    <th>Pending</th>
+    <th>Cancelled</th>
+</tr>
+<tr>
+    <td id="total">0</td>
+    <td id="confirmed">0</td>
+    <td id="pending">0</td>
+    <td id="cancelled">0</td>
+</tr>
+</table>
+</div>
+
+<!-- FUNCTION REPORT -->
+<div class="report-card">
+<h3>Function-wise Attendance</h3>
+
+<table>
+<tr>
+    <th>Function</th>
+    <th>Total Guests</th>
+</tr>
+<tr><td>Haldi</td><td id="haldiCount">0</td></tr>
+<tr><td>Mehndi</td><td id="mehndiCount">0</td></tr>
+<tr><td>Garba</td><td id="garbaCount">0</td></tr>
+<tr><td>Wedding</td><td id="weddingCount">0</td></tr>
+</table>
+</div>
+
+<!-- DETAILED STATUS REPORT -->
+<div class="report-card">
+<h3>Status Breakdown</h3>
+
+<table>
+<tr>
+    <th>Guest Name</th>
+    <th>Event</th>
+    <th>Status</th>
+</tr>
+
+<tr>
+    <td>Rahul Patel</td>
+    <td>Haldi</td>
+    <td><span class="badge confirmed">Confirmed</span></td>
+</tr>
+
+<tr>
+    <td>Priya Shah</td>
+    <td>Mehndi</td>
+    <td><span class="badge pending">Pending</span></td>
+</tr>
+
+<tr>
+    <td>Manish Joshi</td>
+    <td>Garba</td>
+    <td><span class="badge cancelled">Cancelled</span></td>
+</tr>
+
+<tr>
+    <td>Neha Trivedi</td>
+    <td>Wedding</td>
+    <td><span class="badge confirmed">Confirmed</span></td>
+</tr>
+
+</table>
+</div>
+
+<!-- BUTTONS -->
+<div class="btn-section">
+<button onclick="window.print()">Print Report</button>
+<button onclick="window.print()">Download as PDF</button>
+</div>
+
+</div>
+
+<script>
+
+// SAMPLE DATA (You can connect database later)
+const reportData = {
+    total: 200,
+    confirmed: 140,
+    pending: 40,
+    cancelled: 20,
+    haldi: 120,
+    mehndi: 150,
+    garba: 170,
+    wedding: 200
+};
+
+// SET VALUES
+document.getElementById("total").innerText = reportData.total;
+document.getElementById("confirmed").innerText = reportData.confirmed;
+document.getElementById("pending").innerText = reportData.pending;
+document.getElementById("cancelled").innerText = reportData.cancelled;
+
+document.getElementById("haldiCount").innerText = reportData.haldi;
+document.getElementById("mehndiCount").innerText = reportData.mehndi;
+document.getElementById("garbaCount").innerText = reportData.garba;
+document.getElementById("weddingCount").innerText = reportData.wedding;
+
+</script>
+
+</body>
+</html>

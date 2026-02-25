@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marriage Management Home</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+body{
+    background: linear-gradient(135deg,#fff8e8,#f7e6c4);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Header */
+.header{
+    background:#b8860b;
+    color:white;
+    padding:20px;
+    text-align:center;
+    font-weight:600;
+    font-size:22px;
+}
+
+/* Navigation Cards */
+.nav-card{
+    border-radius:15px;
+    background:white;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.nav-card:hover{
+    transform:translateY(-5px);
+}
+
+.nav-card h5{
+    color:#b8860b;
+    font-weight:600;
+}
+
+/* Map Container */
+.map-box{
+    background:white;
+    border-radius:15px;
+    padding:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+iframe{
+    border-radius:10px;
+    width:100%;
+    height:250px;
+}
+
+.section-title{
+    text-align:center;
+    font-weight:600;
+    margin:30px 0 20px;
+    color:#8a6c29;
+}
+
+@media(max-width:768px){
+    iframe{
+        height:200px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+💛 Marriage Management System – Home
+</div>
+
+<div class="container mt-4">
+
+<!-- Navigation Section -->
+<div class="row g-3">
+
+<div class="col-6 col-md-3">
+<div class="nav-card">
+<h5>Invitations</h5>
+<p>Manage Guest List</p>
+<a href="#" class="btn btn-warning btn-sm">Open</a>
+</div>
+</div>
+
+<div class="col-6 col-md-3">
+<div class="nav-card">
+<h5>Analysis</h5>
+<p>View Statistics</p>
+<a href="#" class="btn btn-warning btn-sm">Open</a>
+</div>
+</div>
+
+<div class="col-6 col-md-3">
+<div class="nav-card">
+<h5>Reports</h5>
+<p>Download Reports</p>
+<a href="#" class="btn btn-warning btn-sm">Open</a>
+</div>
+</div>
+
+<div class="col-6 col-md-3">
+<div class="nav-card">
+<h5>Settings</h5>
+<p>System Settings</p>
+<a href="#" class="btn btn-warning btn-sm">Open</a>
+</div>
+</div>
+
+</div>
+
+<!-- Maps Section -->
+<h4 class="section-title">📍 Wedding Venues Locations</h4>
+
+<div class="row">
+
+<div class="col-md-6">
+<div class="map-box">
+<h6>Wedding Home Venue</h6>
+<iframe src="https://www.google.com/maps?q=પ્રજાપતિ ફળી - આકરૂન્દ+Akrund&output=embed"></iframe>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="map-box">
+<h6>Wedding Jamanvar Location</h6>
+<iframe src="https://www.google.com/maps?q=શ્રીરામજી મંદિર આકરૂન્દ+Akrund&output=embed"></iframe>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="map-box">
+<h6>Garba Function Venue</h6>
+<iframe src="https://www.google.com/maps?q=નીલુ કિરાણા સ્ટોર્સ+Akrund&output=embed"></iframe>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="map-box">
+<h6>Marriage Party Plot Location</h6>
+<iframe src="https://www.google.com/maps?q=Pramukh Party Plot+Dahegam&output=embed"></iframe>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

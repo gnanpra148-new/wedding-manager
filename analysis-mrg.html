@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Analysis Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background:linear-gradient(135deg,#fff8e8,#f7e6c4);
+}
+
+/* HEADER */
+header{
+    background:#b8860b;
+    padding:20px;
+    text-align:center;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+}
+
+/* STATS CARDS */
+.stats{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:10px;
+    border-radius:12px;
+    width:200px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin:0;
+    font-size:16px;
+    color:#8a6c29;
+}
+
+.card p{
+    font-size:28px;
+    margin:10px 0 0;
+    font-weight:700;
+    color:#b8860b;
+}
+
+/* CHART SECTION */
+.chart-section{
+    padding:20px;
+    max-width:1000px;
+    margin:auto;
+}
+
+.chart-box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:30px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    .stats{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+💛 Wedding Management Analysis Dashboard
+</header>
+
+<!-- SUMMARY CARDS -->
+<section class="stats">
+
+<div class="card">
+    <h3>Total Invitations</h3>
+    <p id="totalInvites">0</p>
+</div>
+
+<div class="card">
+    <h3>Confirmed</h3>
+    <p id="confirmedCount">0</p>
+</div>
+
+<div class="card">
+    <h3>Pending</h3>
+    <p id="pendingCount">0</p>
+</div>
+
+<div class="card">
+    <h3>Cancelled</h3>
+    <p id="cancelledCount">0</p>
+</div>
+
+</section>
+
+<!-- CHARTS -->
+<section class="chart-section">
+
+<div class="chart-box">
+    <h3>RSVP Status Distribution</h3>
+    <canvas id="statusChart"></canvas>
+</div>
+
+<div class="chart-box">
+    <h3>Function-wise Attendance</h3>
+    <canvas id="functionChart"></canvas>
+</div>
+
+</section>
+
+<script>
+
+// SAMPLE DATA (You can connect with DB later)
+const data = {
+    total: 1300,
+    confirmed: 1250,
+    pending: 0,
+    cancelled: 0,
+    functions: {
+        Haldi: 250,
+        Mehndi: 40,
+        Garba: 200,
+        Wedding: 1200
+    }
+};
+
+// UPDATE NUMBERS
+document.getElementById("totalInvites").innerText = data.total;
+document.getElementById("confirmedCount").innerText = data.confirmed;
+document.getElementById("pendingCount").innerText = data.pending;
+document.getElementById("cancelledCount").innerText = data.cancelled;
+
+// PIE CHART
+new Chart(document.getElementById("statusChart"), {
+    type: "pie",
+    data: {
+        labels: ["Confirmed", "Pending", "Cancelled"],
+        datasets: [{
+            data: [data.confirmed, data.pending, data.cancelled],
+            backgroundColor: ["#4caf50", "#ff9800", "#f44336"]
+        }]
+    }
+});
+
+// BAR CHART
+new Chart(document.getElementById("functionChart"), {
+    type: "bar",
+    data: {
+        labels: Object.keys(data.functions),
+        datasets: [{
+            label: "Guests Attending",
+            data: Object.values(data.functions),
+            backgroundColor: "#b8860b"
+        }]
+    },
+    options:{
+        responsive:true,
+        plugins:{
+            legend:{ display:false }
+        }
+    }
+});
+
+</script>
+
+</body>
+</html>

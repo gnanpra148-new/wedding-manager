@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitations</title>
+    <link rel="stylesheet" href="invitations.css">
+</head>
+<body>
+  <style>
+  body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #fff7e6, #f9e4c8);
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background: #b8860b;
+    color: white;
+    padding: 18px 0;
+    text-align: center;
+    letter-spacing: 1px;
+    border-bottom: 3px solid #d4af37;
+}
+
+/* Cards container */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    padding: 25px;
+}
+
+/* Invitation cards */
+.invite-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid #f3d9a4;
+}
+
+.invite-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.invite-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.invite-card h3 {
+    margin: 10px 0 5px;
+    color: #8c6e2f;
+}
+
+.invite-card p {
+    color: #555;
+    font-size: 14px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #fffdf5;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 15px;
+    border: 2px solid #d4af37;
+    text-align: center;
+    animation: popup 0.3s ease;
+}
+
+@keyframes popup {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: #b8860b;
+}
+
+.details {
+    font-size: 15px;
+    color: #444;
+    margin: 15px 0;
+}
+
+.download-btn {
+    background: #b8860b;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.download-btn:hover {
+    background: #d4af37;
+}
+  </style>
+<header>
+    <h2>💛 Wedding Invitations</h2>
+</header>
+
+<section class="container">
+
+    <div class="invite-card" onclick="openInvite('Hindu Wedding Ceremony')">
+        <img src="https://i.imgur.com/k0ncxjm.png" alt="Ceremony">
+        <h3>Main Kankotri Invitations</h3>
+        <p>Traditional Hindu invitation card</p>
+    </div>
+
+    <div class="invite-card" onclick="openInvite('Reception Night Party')">
+        <img src="https://i.imgur.com/0qfE0vT.png" alt="Reception">
+        <h3>Village Invitations</h3>
+        <p>Grand celebration card</p>
+    </div>
+
+    <div class="invite-card" onclick="openInvite('Haldi & Mehndi Function')">
+        <img src="https://i.imgur.com/jd8qQHw.png" alt="Haldi">
+        <h3>Friend & City Invitations</h3>
+        <p>Colorful modern invite</p>
+    </div>
+
+    <div class="invite-card" onclick="openInvite('Garba / Sangeet Function')">
+        <img src="https://i.imgur.com/WEmVn3W.png" alt="Garba">
+        <h3>Garba Invitations</h3>
+        <p>Musical pre-wedding invite</p>
+    </div>
+
+</section>
+
+<!-- Modal -->
+<div id="inviteModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeInvite()">&times;</span>
+        <h2 id="modalTitle"></h2>
+        <p class="details">
+The information about these invitations has not been entered yet... but the data will be entered soon...        </p>
+        <button class="download-btn">Soon</button>
+    </div>
+</div>
+
+<script>
+  function openInvite(title) {
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("inviteModal").style.display = "flex";
+}
+
+function closeInvite() {
+    document.getElementById("inviteModal").style.display = "none";
+}
+  </script>
+</body>
+</html>
